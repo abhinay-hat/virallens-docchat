@@ -1,0 +1,34 @@
+services:
+  db:
+    image: pgvector/pgvector:1.0.0-pg18
+    environment:
+      POSTGRES_USER: docchat
+      POSTGRES_PASSWORD: docchat
+      POSTGRES_DB: docchat
+    ports: ["5433:5432"]
+    volumes: ["dbdata:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docchat"]
+      interval: 2s
+      retries: 30
+  api:
+    build: ./api
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://docchat:docchat@db:5432/docchat
+      WEB_ORIGIN: http://localhost:3000
+      PORT: "4000"
+    ports: ["4000:4000"]
+    depends_on:
+      db: { condition: service_healthy }
+  web:
+    build:
+      context: ./web
+      args:
+        API_URL: http://api:4000
+    environment:
+      API_URL: http://api:4000
+    ports: ["3000:3000"]
+    depends_on: [api]
+volumes:
+  dbdata:
