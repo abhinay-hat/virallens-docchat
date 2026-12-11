@@ -1,8 +1,7 @@
 import { config } from "./config.js";
 
-const BASE = "https://openrouter.ai/api/v1";
 const headers = () => ({
-  Authorization: `Bearer ${config.openrouterKey}`,
+  Authorization: `Bearer ${config.llmKey}`,
   "Content-Type": "application/json",
   "X-Title": "docchat",
 });
@@ -12,7 +11,7 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 async function post(path: string, body: unknown, tries = 4): Promise<any> {
   let last = "";
   for (let i = 0; i < tries; i++) {
-    const r = await fetch(BASE + path, { method: "POST", headers: headers(), body: JSON.stringify(body) });
+    const r = await fetch(config.llmBaseUrl + path, { method: "POST", headers: headers(), body: JSON.stringify(body) });
     const text = await r.text();
     if (r.ok) {
       const j = JSON.parse(text);
@@ -32,7 +31,7 @@ export async function embed(texts: string[]): Promise<number[][]> {
   const out: number[][] = [];
   for (let i = 0; i < texts.length; i += 32) {
     const batch = texts.slice(i, i + 32);
-    const j = await post("/embeddings", { model: config.embedModel, input: batch });
+    const j = await post("/embeddings", { model: config.embedModel, input: batch, ...(config.llmBaseUrl.includes("openai.com") ? { dimensions: config.embedDims } : {}) });
     const rows = [...j.data].sort((a: any, b: any) => a.index - b.index);
     for (const d of rows) out.push(d.embedding);
   }
