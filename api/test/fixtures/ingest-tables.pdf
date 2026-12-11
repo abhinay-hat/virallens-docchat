@@ -1,0 +1,63 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 493 >>
+stream
+BT /F1 22 Tf 50 780 Td (Annual account report) Tj ET
+BT /F1 11 Tf 50 740 Td (Account fees and minimum balances are listed below.) Tj ET
+BT /F1 11 Tf 50 690 Td (Account) Tj ET
+BT /F1 11 Tf 220 690 Td (Monthly fee) Tj ET
+BT /F1 11 Tf 390 690 Td (Minimum balance) Tj ET
+BT /F1 11 Tf 50 666 Td (Classic) Tj ET
+BT /F1 11 Tf 220 666 Td (250) Tj ET
+BT /F1 11 Tf 390 666 Td (25000) Tj ET
+BT /F1 11 Tf 50 642 Td (Premier) Tj ET
+BT /F1 11 Tf 220 642 Td (600) Tj ET
+BT /F1 11 Tf 390 642 Td (100000) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 496 >>
+stream
+BT /F1 22 Tf 50 780 Td (Transfer limits) Tj ET
+BT /F1 11 Tf 50 740 Td (Daily limits reset at midnight. Higher limits require approval.) Tj ET
+BT /F1 11 Tf 50 690 Td (Channel) Tj ET
+BT /F1 11 Tf 220 690 Td (Per transfer) Tj ET
+BT /F1 11 Tf 390 690 Td (Daily limit) Tj ET
+BT /F1 11 Tf 50 666 Td (UPI) Tj ET
+BT /F1 11 Tf 220 666 Td (100000) Tj ET
+BT /F1 11 Tf 390 666 Td (100000) Tj ET
+BT /F1 11 Tf 50 642 Td (IMPS) Tj ET
+BT /F1 11 Tf 220 642 Td (500000) Tj ET
+BT /F1 11 Tf 390 642 Td (750000) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000735 00000 n 
+0000000861 00000 n 
+0000001408 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1534
+%%EOF
