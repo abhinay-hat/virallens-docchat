@@ -18,15 +18,18 @@ export default function Home() {
     api.me().then(r => setUser(r.user)).catch(() => {});
   }, []);
 
+  const busy = docs.some(d => d.current?.status === "processing" || d.pending?.status === "processing");
+
+  // Load once after login, then poll every 2 s while any document is processing.
   useEffect(() => {
     if (!user) return;
-    refreshDocs().catch(() => {});
-    const busy = docs.some(d => d.current?.status === "processing" || d.pending?.status === "processing");
-    if (!busy) return;
-    const t = setInterval(() => refreshDocs().catch(() => {}), 2000);
-    return () => clearInterval(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, docs.map(d => `${d.id}:${d.current?.status}:${d.pending?.status}:${d.pending?.progress}`).join(",")]);
+    let alive = true;
+    const tick = () => api.listDocuments().then(r => { if (alive) setDocs(r.documents); }).catch(() => {});
+    tick();
+    if (!busy) return () => { alive = false; };
+    const t = setInterval(tick, 2000);
+    return () => { alive = false; clearInterval(t); };
+  }, [user, busy]);
 
   if (!user) return <main className="grid min-h-screen place-items-center text-slate-500">Loading…</main>;
 
