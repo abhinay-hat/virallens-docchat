@@ -17,6 +17,6 @@ Chat with your own documents. TypeScript only: `web/` Next.js 16 + Tailwind v4, 
 - Secrets only in `.env` (gitignored). `.env.example` has names only.
 
 ## Commands
-- `docker compose up --build` runs everything (web :3000, api :4000, db :5433)
+- `docker compose up --build` runs everything (web :3000, api :4000, db :5434)
 - `cd api && npm test` (needs db running: `docker compose up -d db`)
 - `cd api && npm run typecheck`

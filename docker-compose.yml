@@ -5,7 +5,7 @@ services:
       POSTGRES_USER: docchat
       POSTGRES_PASSWORD: docchat
       POSTGRES_DB: docchat
-    ports: ["5433:5432"]
+    ports: ["5434:5432"]
     volumes: ["dbdata:/var/lib/postgresql"]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U docchat"]

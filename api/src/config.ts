@@ -6,7 +6,7 @@ function need(name: string): string {
 
 export const config = {
   port: Number(process.env.PORT ?? 4000),
-  databaseUrl: process.env.DATABASE_URL ?? "postgres://docchat:docchat@localhost:5433/docchat",
+  databaseUrl: process.env.DATABASE_URL ?? "postgres://docchat:docchat@localhost:5434/docchat",
   jwtSecret: need("JWT_SECRET"),
   openrouterKey: need("OPENROUTER_API_KEY"),
   chatModels: (process.env.CHAT_MODELS ??

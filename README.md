@@ -6,7 +6,7 @@ Upload your own documents and ask questions about them. Every answer points to t
 
 ```bash
 cp .env.example .env        # add an OpenRouter key (free models work) and a JWT secret
-docker compose up --build   # web http://localhost:3000, api :4000, postgres :5433
+docker compose up --build   # web http://localhost:3000, api :4000, postgres :5434
 ```
 
 Then open http://localhost:3000, create an account and upload a PDF, DOCX, TXT or MD file.

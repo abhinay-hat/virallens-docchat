@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { config } from "./config.js";
 
 export const pool = new pg.Pool({ connectionString: config.databaseUrl, max: 10 });
-pool.on("connect", async client => { await pgvector.registerTypes(client); });
+// Vectors are written as text via toSql and never read back, so no type registration is needed.
 
 export async function migrate() {
   const sql = readFileSync(new URL("../db/schema.sql", import.meta.url), "utf8");
