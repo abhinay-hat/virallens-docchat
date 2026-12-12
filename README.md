@@ -69,13 +69,13 @@ OpenRouter allows 50 free-model requests a day on an account with no credits; ad
 
 ```mermaid
 flowchart LR
-  B[Browser<br/>Next.js + Tailwind] -->|same-origin /api<br/>httpOnly cookie| A[Express API<br/>auth · ingest · chat]
-  A -->|WHERE user_id = me| P[(Postgres + pgvector<br/>files · chunks · vectors · chats)]
-  A --> R{Model router}
-  R -->|answers first| G[Groq]
-  R -->|embeddings| O[OpenRouter]
-  A -->|quote not found in its chunk| X[Refuse:<br/>I could not find this]
-  A -->|quotes verified| B
+  B["Browser: Next.js + Tailwind"] -->|"same-origin /api, httpOnly cookie"| A["Express API: auth, ingest, chat"]
+  A -->|"WHERE user_id = me"| P[("Postgres + pgvector: files, chunks, vectors, chats")]
+  A --> R{"Model router"}
+  R -->|"answers first"| G["Groq"]
+  R -->|"embeddings"| O["OpenRouter"]
+  A -->|"quote not found in its chunk"| X["Refuse: I could not find this"]
+  A -->|"quotes verified"| B
 ```
 
 1. **Upload.** The API checks the real file type (magic bytes, not the extension), the size and a sha256 duplicate check, stores the bytes in Postgres and answers 202. A background job parses, chunks and embeds the file and writes the summary.
