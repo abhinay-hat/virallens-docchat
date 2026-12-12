@@ -50,7 +50,7 @@ export async function standaloneQuery(question: string, history: Turn[]): Promis
     const { text } = await chat([
       { role: "system", content: "Rewrite the user's last question as one standalone search query that makes sense without the conversation. Output only the query, nothing else. Do not answer it." },
       { role: "user", content: `Conversation:\n${recent}\n\nLast question: ${question}` },
-    ], { maxTokens: 120 });
+    ], { maxTokens: 400 });
     const q = text.trim().replace(/^["']|["']$/g, "").split("\n")[0].trim();
     return q && q.length <= 500 ? q : question;
   } catch {

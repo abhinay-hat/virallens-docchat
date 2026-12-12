@@ -5,7 +5,7 @@ Upload your own documents and ask questions about them. Every answer points to t
 ## Run it
 
 ```bash
-cp .env.example .env        # add an OpenRouter key (free models work) and a JWT secret
+cp .env.example .env        # add an OpenRouter key (free models work), a JWT secret, and optionally a free Groq key
 docker compose up --build   # web http://localhost:3000, api :4000, postgres :5434
 ```
 
@@ -14,7 +14,7 @@ Then open http://localhost:3000, create an account and upload a PDF, DOCX, TXT o
 Tests: `docker compose up -d db && cd api && npm ci && npm test`
 End-to-end check of the brief's six needs against the running stack with real models: `node eval/e2e.mjs`
 
-**Free model quota.** OpenRouter allows 50 free-model requests a day on a key with no credits (1,000 a day after a one-time $10 top-up). One question uses 2 requests (embedding + answer). One upload uses 1 request per 32 chunks plus 1 for the summary: a short file uses 2 to 3, a 72-page table-heavy PDF (616 chunks) about 22. When the quota is used up, the app says so instead of failing silently. To use another OpenAI-compatible provider, set `LLM_BASE_URL`, `LLM_API_KEY`, `CHAT_MODELS` and `EMBED_MODEL` in `.env`.
+**Free model quota and several providers.** OpenRouter allows 50 free-model requests a day on an account with no credits (its own error message says adding 5 credits unlocks 1,000 a day). Embedding uses 1 request per 32 chunks: a short file uses 1 to 2, a 72-page table-heavy PDF (616 chunks) about 20. Add `GROQ_API_KEY` (free) and chat answers and summaries go to Groq first, so OpenRouter's quota is kept for embeddings. `api/src/llm.ts` pools every provider whose key is set: a 429 puts that provider on a cooldown (its `Retry-After`, or until 00:00 UTC for a daily cap) and the call moves to the next one. Embeddings never switch model, only key (`OPENROUTER_API_KEYS`, comma-separated), because vectors from two models cannot be compared. When every embedding key is out for the day, the app says so instead of failing silently.
 
 ## How it works
 
