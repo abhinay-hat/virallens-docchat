@@ -69,7 +69,7 @@ OpenRouter allows 50 free-model requests a day on an account with no credits; ad
 
 ```mermaid
 flowchart LR
-  B["Browser: Next.js + Tailwind"] -->|"same-origin /api, httpOnly cookie"| A["Express API: auth, ingest, chat"]
+  B["Browser: Next.js + Tailwind"] -->|"/api, cookie"| A["Express API: auth, ingest, chat"]
   A -->|"WHERE user_id = me"| P[("Postgres + pgvector: files, chunks, vectors, chats")]
   A --> R{"Model router"}
   R -->|"answers first"| G["Groq"]
