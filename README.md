@@ -14,7 +14,7 @@ Then open http://localhost:3000, create an account and upload a PDF, DOCX, TXT o
 Tests: `docker compose up -d db && cd api && npm ci && npm test`
 End-to-end check of the brief's six needs against the running stack with real models: `node eval/e2e.mjs`
 
-**Free model quota.** OpenRouter allows 50 free-model requests a day on a key with no credits (1,000 a day after a one-time $10 top-up). One question uses 2 requests (embedding + answer); one upload uses 2 to 3. When the quota is used up, the app says so instead of failing silently. To use another OpenAI-compatible provider, set `LLM_BASE_URL`, `LLM_API_KEY`, `CHAT_MODELS` and `EMBED_MODEL` in `.env`.
+**Free model quota.** OpenRouter allows 50 free-model requests a day on a key with no credits (1,000 a day after a one-time $10 top-up). One question uses 2 requests (embedding + answer). One upload uses 1 request per 32 chunks plus 1 for the summary: a short file uses 2 to 3, a 72-page table-heavy PDF (616 chunks) about 22. When the quota is used up, the app says so instead of failing silently. To use another OpenAI-compatible provider, set `LLM_BASE_URL`, `LLM_API_KEY`, `CHAT_MODELS` and `EMBED_MODEL` in `.env`.
 
 ## How it works
 
