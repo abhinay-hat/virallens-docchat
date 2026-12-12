@@ -7,7 +7,7 @@ import { DailyLimitError } from "./http.js";
 const queue:string[]=[];
 const queued=new Set<string>();
 let running=0;
-// ponytail: in-process workers; use a durable queue if deploying multiple API processes.
+// In-process workers; use a durable queue if deploying multiple API processes.
 export function enqueue(id:string) {
   if(queued.has(id)) return;
   queued.add(id);queue.push(id);drain();

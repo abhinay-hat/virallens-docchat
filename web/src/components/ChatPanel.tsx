@@ -107,7 +107,7 @@ export default function ChatPanel({ docs, onOpenDocuments }: { docs: Doc[]; onOp
       return;
     }
     setSearching(false);
-    // ponytail: refresh separately so a list failure never rolls back a saved answer.
+    // Refresh separately so a list failure never rolls back a saved answer.
     try {
       const result = await api.listConversations();
       setConversations(result.conversations);
