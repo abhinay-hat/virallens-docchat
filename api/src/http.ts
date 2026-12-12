@@ -4,3 +4,8 @@ export class HttpError extends Error {
     super(message);
   }
 }
+
+/** The free-model daily request cap on the key is used up. */
+export class DailyLimitError extends Error {
+  constructor() { super("The free AI quota for today is used up. It resets at 00:00 UTC (05:30 IST)."); }
+}

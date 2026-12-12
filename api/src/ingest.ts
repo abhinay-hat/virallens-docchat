@@ -2,6 +2,7 @@ import { pool, tx, toSql } from "./db.js";
 import { parse, ParseError } from "./parse.js";
 import { chunk } from "./chunk.js";
 import { embed, chat } from "./llm.js";
+import { DailyLimitError } from "./http.js";
 
 const queue:string[]=[];
 const queued=new Set<string>();
@@ -71,6 +72,6 @@ export async function job(versionId:string) {
       }
     });
   } catch(e) {
-    await pool.query("UPDATE document_versions SET status='failed',error=$3 WHERE id=$1 AND user_id=$2 AND status='processing'",[versionId,user,e instanceof ParseError ? e.message:"Document processing failed. Please retry or upload another file."]).catch(()=>{});
+    await pool.query("UPDATE document_versions SET status='failed',error=$3 WHERE id=$1 AND user_id=$2 AND status='processing'",[versionId,user,e instanceof ParseError || e instanceof DailyLimitError ? e.message:"Document processing failed. Please retry or upload another file."]).catch(()=>{});
   }
 }

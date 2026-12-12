@@ -1,3 +1,4 @@
+import { DailyLimitError } from "./http.js";
 import { Router, type Request } from "express";
 import { z } from "zod";
 import { answerQuestion, REFUSAL, type Turn } from "./answer.js";
@@ -190,7 +191,8 @@ chatRouter.post("/chat", async (req: Request, res) => {
   let answer;
   try {
     answer = await answerQuestion(userId, question, history, documentIds);
-  } catch {
+  } catch (e) {
+    if (e instanceof DailyLimitError) throw new HttpError(503, e.message);
     throw new HttpError(503, "The AI service is busy. Please try again in a minute.");
   }
 

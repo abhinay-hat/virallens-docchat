@@ -1,3 +1,4 @@
+import { DailyLimitError } from "./http.js";
 import { config } from "./config.js";
 
 const headers = () => ({
@@ -19,6 +20,8 @@ async function post(path: string, body: unknown, tries = 4): Promise<any> {
       last = JSON.stringify(j.error).slice(0, 300);
     } else {
       last = `${r.status} ${text.slice(0, 300)}`;
+      // Daily free-model cap: retrying cannot help until the reset (00:00 UTC).
+      if (/per-day|per day/i.test(text)) throw new DailyLimitError();
       if (r.status < 500 && r.status !== 429) break;
     }
     await sleep(800 * 2 ** i);
@@ -52,7 +55,7 @@ export async function chat(messages: ChatMsg[], opts: { maxTokens?: number; temp
       const text: string = j.choices?.[0]?.message?.content ?? "";
       if (text.trim()) return { text, model };
       lastErr = new Error(`${model} returned empty text`);
-    } catch (e) { lastErr = e; }
+    } catch (e) { if (e instanceof DailyLimitError) throw e; lastErr = e; }
   }
   throw lastErr instanceof Error ? lastErr : new Error("All chat models failed");
 }
