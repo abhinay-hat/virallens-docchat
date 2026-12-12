@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "start": "tsx src/index.ts",
-    "test": "vitest run",
+    "test": "node --env-file-if-exists=../.env node_modules/vitest/vitest.mjs run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

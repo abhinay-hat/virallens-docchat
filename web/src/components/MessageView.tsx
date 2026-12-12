@@ -9,7 +9,7 @@ type Props = {
 };
 
 const CHIP =
-  "inline-flex min-w-5 items-center justify-center rounded-md bg-indigo-50 px-1 align-baseline text-xs font-medium text-indigo-600 hover:bg-indigo-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500";
+  "mx-0.5 inline-flex h-[1.15rem] min-w-[1.15rem] -translate-y-px items-center justify-center rounded-[5px] bg-accent-100 px-1 align-middle text-[11px] font-semibold tabular-nums text-accent-800 transition-colors hover:bg-accent-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500";
 
 function renderWithCitations(content: string, citations: Citation[], onOpenSource: (c: Citation) => void): ReactNode[] {
   const parts: ReactNode[] = [];
@@ -46,23 +46,31 @@ function SourceCard({ citation, onOpenSource }: { citation: Citation; onOpenSour
     <button
       type="button"
       onClick={() => onOpenSource(citation)}
-      className={
-        citation.stale
-          ? "block w-full rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-          : "block w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-left hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-      }
+      className={`group flex w-full gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 ${
+        citation.stale ? "border-dashed border-ink-300 bg-ink-50" : "border-ink-200 bg-white hover:border-ink-300 hover:shadow-[0_2px_8px_-4px_oklch(0.2_0.01_60/0.2)]"
+      }`}
     >
-      <span className="block text-sm text-slate-900">
-        [{citation.n}] {citation.docTitle} · v{citation.versionNo}
-        {citation.page !== null && ` · page ${citation.page}`}
+      <span className={`mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-[5px] text-[11px] font-semibold tabular-nums ${citation.stale ? "bg-ink-200 text-ink-600" : "bg-accent-100 text-accent-800"}`}>
+        {citation.n}
       </span>
-      {citation.stale ? (
-        <span className="mt-1 block text-xs text-slate-500">Source replaced by a newer version or deleted</span>
-      ) : (
-        citation.quote && (
-          <span className="mt-1 block line-clamp-3 text-sm italic text-slate-600">&ldquo;{citation.quote}&rdquo;</span>
-        )
-      )}
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[13px] font-medium text-ink-900">
+          {citation.docTitle}
+          <span className="font-normal text-ink-500">
+            {" "}· v{citation.versionNo}
+            {citation.page !== null && ` · page ${citation.page}`}
+          </span>
+        </span>
+        {citation.stale ? (
+          <span className="mt-0.5 block text-xs text-ink-500">Source replaced by a newer version or deleted</span>
+        ) : (
+          citation.quote && (
+            <span className="mt-1 block line-clamp-2 font-serif text-[15px] leading-snug text-ink-800">
+              <span className="mark">{citation.quote}</span>
+            </span>
+          )
+        )}
+      </span>
     </button>
   );
 }
@@ -70,8 +78,8 @@ function SourceCard({ citation, onOpenSource }: { citation: Citation; onOpenSour
 export default function MessageView({ message, onOpenSource }: Props) {
   if (message.role === "user") {
     return (
-      <div className="flex justify-end">
-        <div className="max-w-[85%] whitespace-pre-wrap rounded-md bg-slate-100 px-3 py-2 text-sm text-slate-900">
+      <div className="fade-in flex justify-end">
+        <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-ink-900 px-4 py-2.5 text-[15px] leading-6 text-ink-50">
           {message.content}
         </div>
       </div>
@@ -80,29 +88,29 @@ export default function MessageView({ message, onOpenSource }: Props) {
 
   if (message.status === "refused") {
     return (
-      <div className="max-w-[85%] rounded-md bg-amber-50 px-3 py-2 text-sm text-slate-900">
-        <p className="whitespace-pre-wrap">{message.content}</p>
-        <p className="mt-1 text-xs text-slate-500">The answer was not in your documents, so nothing was guessed.</p>
+      <div className="fade-in max-w-[85%] rounded-lg border border-ink-200 bg-white px-4 py-3">
+        <p className="whitespace-pre-wrap font-serif text-[17px] text-ink-900">{message.content}</p>
+        <p className="mt-1 text-xs text-ink-500">The answer was not in your documents, so nothing was guessed.</p>
       </div>
     );
   }
 
   if (message.status === "removed") {
-    return <p className="max-w-[85%] text-sm italic text-slate-500">{message.content}</p>;
+    return <p className="max-w-[85%] text-sm italic text-ink-500">{message.content}</p>;
   }
 
   const citations = [...message.citations].sort((a, b) => a.n - b.n);
 
   return (
-    <div className="max-w-[85%] space-y-2">
-      <div className="whitespace-pre-wrap text-sm text-slate-900">
+    <div className="fade-in space-y-4">
+      <div className="max-w-[68ch] whitespace-pre-wrap font-serif text-[17px] leading-[1.6] text-ink-950">
         {renderWithCitations(message.content, message.citations, onOpenSource)}
       </div>
 
       {citations.length > 0 && (
-        <div className="space-y-1">
-          <p className="text-xs font-medium text-slate-500">Sources</p>
-          <ul className="space-y-1">
+        <div>
+          <p className="mb-2 text-xs font-medium text-ink-500">Sources</p>
+          <ul className="grid gap-2 sm:grid-cols-2">
             {citations.map(citation => (
               <li key={citation.n}>
                 <SourceCard citation={citation} onOpenSource={onOpenSource} />

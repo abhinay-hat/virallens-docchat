@@ -181,12 +181,15 @@ export default function DocumentsPanel({
   }
 
   return (
-    <div className="flex flex-col gap-4 p-4">
-      <h2 className="text-base font-semibold text-slate-900">Your documents</h2>
+    <div className="flex flex-col gap-4 p-4 md:p-5">
+      <div className="flex items-baseline justify-between">
+        <h2 className="font-serif text-xl font-medium text-ink-950">Your documents</h2>
+        {docs.length > 0 && <span className="text-xs tabular-nums text-ink-500">{docs.length}</span>}
+      </div>
 
       <div
-        className={`rounded-md border-2 border-dashed p-4 transition-colors ${
-          dragOver ? "border-indigo-500 bg-indigo-50" : "border-slate-200 bg-white"
+        className={`rounded-xl border border-dashed p-5 text-center transition-colors ${
+          dragOver ? "border-accent-600 bg-accent-50" : "border-ink-300 bg-white/60"
         }`}
         onDragEnter={(e) => {
           e.preventDefault();
@@ -203,7 +206,8 @@ export default function DocumentsPanel({
         }}
         onDrop={onDrop}
       >
-        <p className="text-center text-sm text-slate-600">PDF, DOCX, TXT or MD, up to 20 MB</p>
+        <p className="text-sm font-medium text-ink-800">Drop files here</p>
+        <p className="mt-0.5 text-xs text-ink-500">PDF, DOCX, TXT or MD, up to 20 MB</p>
         
           <label htmlFor="doc-upload" className="sr-only">
             Choose documents to upload
@@ -220,17 +224,17 @@ export default function DocumentsPanel({
           />
           <button
             type="button"
-            className="mt-3 w-full rounded-md bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50"
+            className="mt-4 w-full rounded-md bg-accent-700 px-3 py-2 text-sm font-medium text-white hover:bg-accent-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 disabled:opacity-50"
             disabled={anyBusy}
             onClick={() => uploadInputRef.current?.click()}
           >
-            Upload
+            {uploadBusy ? "Uploading…" : "Choose files"}
           </button>
         
       </div>
 
       {uploadNotice && (
-        <p className="text-sm text-slate-600" role="status">
+        <p className="text-sm text-ink-600" role="status">
           {uploadNotice}
         </p>
       )}
@@ -240,21 +244,21 @@ export default function DocumentsPanel({
         </p>
       )}
       {deleteNotice && (
-        <p className="text-sm text-slate-600" role="status">
+        <p className="text-sm text-ink-600" role="status">
           {deleteNotice}
         </p>
       )}
 
       {sameNamePrompt && (
-        <div className="rounded-md border border-slate-200 bg-white p-3 shadow-sm">
-          <p className="text-sm text-slate-900">
+        <div className="fade-in rounded-xl border border-ink-200 bg-white p-4">
+          <p className="text-sm text-ink-900">
             A document named <span className="font-medium">{sameNamePrompt.filename}</span> already exists.
             Replace it with this new version?
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button
               type="button"
-              className="rounded-md bg-indigo-600 px-3 py-1.5 text-sm text-white hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50"
+              className="rounded-md bg-accent-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-accent-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 disabled:opacity-50"
               disabled={uploadBusy}
               onClick={() => resolveSameName("replace")}
             >
@@ -262,7 +266,7 @@ export default function DocumentsPanel({
             </button>
             <button
               type="button"
-              className="rounded-md border border-slate-200 px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50"
+              className="rounded-md border border-ink-200 px-3 py-1.5 text-sm text-ink-700 hover:bg-ink-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 disabled:opacity-50"
               disabled={uploadBusy}
               onClick={() => resolveSameName("keepBoth")}
             >
@@ -270,7 +274,7 @@ export default function DocumentsPanel({
             </button>
             <button
               type="button"
-              className="rounded-md px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50"
+              className="rounded-md px-3 py-1.5 text-sm text-ink-600 hover:bg-ink-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 disabled:opacity-50"
               disabled={uploadBusy}
               onClick={() => resolveSameName("cancel")}
             >
@@ -291,9 +295,9 @@ export default function DocumentsPanel({
       />
 
       {sorted.length === 0 ? (
-        <p className="text-sm text-slate-500">No documents yet. Upload a contract, policy or report to start.</p>
+        <p className="text-sm leading-relaxed text-ink-500">No documents yet. Upload a contract, policy or report to start.</p>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-2.5">
           {sorted.map((doc) => (
             <DocCard
               key={doc.id}
@@ -346,9 +350,9 @@ function DocCard({
   const pendingOnlyFailed = doc.current === null && doc.pending?.status === "failed";
 
   return (
-    <li className="rounded-md border border-slate-200 bg-white p-3 shadow-sm">
+    <li className="fade-in rounded-xl border border-ink-200 bg-white p-4 shadow-[0_1px_2px_oklch(0.2_0.01_60/0.05)]">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="text-sm font-medium text-slate-900">{doc.title}</h3>
+        <h3 className="min-w-0 truncate text-[15px] font-medium text-ink-950" title={doc.title}>{doc.title}</h3>
       </div>
 
       {ver && <VersionStatus version={ver} />}
@@ -363,12 +367,12 @@ function DocCard({
 
       {doc.current?.summary && (
         <div className="mt-2">
-          <p className={`text-xs text-slate-600 ${summaryExpanded ? "" : "line-clamp-3"}`}>
+          <p className={`text-[13px] leading-relaxed text-ink-600 ${summaryExpanded ? "" : "line-clamp-3"}`}>
             {doc.current.summary}
           </p>
           <button
             type="button"
-            className="mt-1 text-xs text-indigo-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="mt-1 text-xs font-medium text-accent-700 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
             onClick={onToggleSummary}
           >
             {summaryExpanded ? "Less" : "More"}
@@ -383,15 +387,15 @@ function DocCard({
       )}
 
       {deleteConfirm ? (
-        <div className="mt-3 rounded-md border border-slate-200 bg-slate-50 p-3">
-          <p className="text-sm text-slate-900">
+        <div className="fade-in mt-3 rounded-lg border border-red-200 bg-red-50 p-3">
+          <p className="text-sm text-ink-900">
             Delete {doc.title}? This removes the file, its text and any answers that quoted it. This cannot be
             undone.
           </p>
           <div className="mt-2 flex gap-2">
             <button
               type="button"
-              className="rounded-md bg-red-600 px-3 py-1.5 text-sm text-white hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50"
+              className="rounded-md bg-red-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 disabled:opacity-50"
               disabled={busy}
               onClick={onDeleteConfirm}
             >
@@ -399,7 +403,7 @@ function DocCard({
             </button>
             <button
               type="button"
-              className="rounded-md px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50"
+              className="rounded-md px-3 py-1.5 text-sm text-ink-600 hover:bg-ink-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 disabled:opacity-50"
               disabled={busy}
               onClick={onDeleteCancel}
             >
@@ -408,12 +412,12 @@ function DocCard({
           </div>
         </div>
       ) : (
-        <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-ink-100 pt-3 text-[13px]">
           {!pendingOnlyFailed && (
             <>
               <button
                 type="button"
-                className="text-indigo-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50"
+                className="font-medium text-accent-700 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 disabled:opacity-50"
                 disabled={busy}
                 onClick={onReplace}
               >
@@ -422,7 +426,7 @@ function DocCard({
               {showOpen && (
                 <button
                   type="button"
-                  className="text-indigo-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50"
+                  className="font-medium text-accent-700 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 disabled:opacity-50"
                   disabled={busy}
                   onClick={() => window.open(api.fileUrl(doc.id), "_blank", "noopener,noreferrer")}
                 >
@@ -434,7 +438,7 @@ function DocCard({
           {pendingOnlyFailed && (
             <button
               type="button"
-              className="text-indigo-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50"
+              className="font-medium text-accent-700 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 disabled:opacity-50"
               disabled={busy}
               onClick={onRetry}
             >
@@ -443,7 +447,7 @@ function DocCard({
           )}
           <button
             type="button"
-            className="text-slate-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50"
+            className="text-ink-500 underline-offset-2 hover:text-red-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 disabled:opacity-50"
             disabled={busy}
             onClick={onDeleteClick}
           >
@@ -459,10 +463,10 @@ function VersionStatus({ version }: { version: Version }) {
   if (version.status === "processing") {
     return (
       <div className="mt-2">
-        <span className="text-sm text-slate-700">Processing {version.progress}%</span>
-        <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-slate-200">
+        <span className="text-xs tabular-nums text-ink-700">Reading the document… {version.progress}%</span>
+        <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-ink-200">
           <div
-            className="h-full bg-indigo-600 transition-all"
+            className="h-full bg-accent-600 transition-[width] duration-500 ease-out"
             style={{ width: `${Math.min(100, Math.max(0, version.progress))}%` }}
           />
         </div>
@@ -474,9 +478,10 @@ function VersionStatus({ version }: { version: Version }) {
     const pages =
       version.pageCount !== null ? `, ${version.pageCount} page${version.pageCount === 1 ? "" : "s"}` : "";
     return (
-      <p className="mt-1 text-sm">
-        <span className="font-medium text-green-700">Ready</span>
-        <span className="text-slate-600">
+      <p className="mt-1 flex items-center gap-1.5 text-xs">
+        <span aria-hidden="true" className="size-1.5 rounded-full bg-accent-600" />
+        <span className="font-medium text-accent-700">Ready</span>
+        <span className="tabular-nums text-ink-500">
           {" "}
           v{version.versionNo}
           {pages}, {formatSize(version.sizeBytes)}
@@ -489,7 +494,7 @@ function VersionStatus({ version }: { version: Version }) {
     return (
       <p className="mt-1 text-sm">
         <span className="font-medium text-red-600">Failed</span>
-        {version.error && <span className="text-slate-600"> — {version.error}</span>}
+        {version.error && <span className="text-ink-600">: {version.error}</span>}
       </p>
     );
   }
@@ -512,7 +517,7 @@ function PendingLine({
 
   if (pending.status === "processing") {
     return (
-      <p className="mt-2 text-xs text-slate-600">
+      <p className="mt-2 text-xs text-ink-600">
         Updating to v{pending.versionNo}: Processing {pending.progress}%
       </p>
     );
@@ -520,13 +525,13 @@ function PendingLine({
 
   if (pending.status === "failed") {
     return (
-      <div className="mt-2 text-xs text-slate-600">
+      <div className="mt-2 text-xs text-ink-600">
         <p>
           v{pending.versionNo} failed: {pending.error ?? "Unknown error"}. Still answering from v{current.versionNo}.
         </p>
         <button
           type="button"
-          className="mt-1 text-indigo-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:opacity-50"
+          className="mt-1 font-medium text-accent-700 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 disabled:opacity-50"
           disabled={busy}
           onClick={onRetry}
         >
