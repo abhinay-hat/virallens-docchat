@@ -1,6 +1,6 @@
 import express from "express";
 import cookieParser from "cookie-parser";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import request from "supertest";
 import { authRouter, requireUser } from "../src/auth.js";
 import { chatRouter } from "../src/chat.js";
@@ -8,6 +8,19 @@ import { HttpError } from "../src/http.js";
 import { migrate, pool, toSql } from "../src/db.js";
 import { embed } from "../src/llm.js";
 import { quoteInSource } from "../src/answer.js";
+
+// Offline: fixed vectors and a fixed model reply, so the tests never depend on the model quota.
+// The real models are covered by eval/e2e.mjs.
+vi.mock("../src/llm.js", () => ({
+  embed: vi.fn(async (texts: string[]) => texts.map(() => Array(2048).fill(0.01))),
+  chat: vi.fn(async () => ({
+    text: JSON.stringify({
+      answer: "Full-time employees get 18 days of paid annual leave per calendar year. [1]",
+      citations: [{ n: 1, quote: "Every full-time employee gets 18 days of paid annual leave per calendar year" }],
+    }),
+    model: "test",
+  })),
+}));
 
 /** Mirrors createApp() chat/auth wiring from index.ts (index also imports documents, which is not in this task). */
 function createApp() {
